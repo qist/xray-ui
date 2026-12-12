@@ -1,29 +1,29 @@
-# CoreFusion Public Beta Invitation
+# Tervion Public Beta Invitation
 
-> xray-ui is no longer maintained and will be archived as a read-only repository. The main project going forward is CoreFusion. You are welcome to try it in a test environment, report problems, and write tutorials or record videos.
+> xray-ui is no longer maintained and will be archived as a read-only repository. The main project going forward is Tervion. You are welcome to try it in a test environment, report problems, and write tutorials or record videos.
 
-Other languages: [中文](CoreFusion试用与建议.md) · [Русский](CoreFusion-Trial.ru.md) · [فارسی](CoreFusion-Trial.fa.md)
+Other languages: [中文](Tervion试用与建议.md) · [Русский](Tervion-Trial.ru.md) · [فارسی](Tervion-Trial.fa.md)
 
 ## 1. What happens to xray-ui
 
 - This project (xray-ui) is **no longer maintained** and will soon become a **read-only repository**.
 - Existing deployments keep working, but will receive no new features, compatibility fixes or security updates.
-- Once the repository is archived, issues will be closed as well. If something still needs discussion, please use the CoreFusion repository.
+- Once the repository is archived, issues will be closed as well. If something still needs discussion, please use the Tervion repository.
 
-CoreFusion: <https://github.com/qist/corefusion>
+Tervion: <https://github.com/qist/tervion>
 
-## 2. What CoreFusion is
+## 2. What Tervion is
 
 It is a separate product line, not an "upgrade" of xray-ui:
 
-| | xray-ui (this project) | CoreFusion |
+| | xray-ui (this project) | Tervion |
 |---|---|---|
 | Scope | Single-host panel for the local Xray | Panel + Agent multi-node operations panel |
 | Fits | One VPS, personal use, lightweight | Multiple nodes, publishing subscriptions |
 | Core | Xray-core | Xray-core + sing-box |
 | Operations | — | Plans/orders/portal, automatic certificates, traffic quotas and rate limits, WAF, audit logs, i18n |
 
-If you only run one machine for yourself, keep using your current panel. If you have several nodes or need to sell subscriptions, try CoreFusion on a test machine.
+If you only run one machine for yourself, keep using your current panel. If you have several nodes or need to sell subscriptions, try Tervion on a test machine.
 
 ## 3. Current stage
 
@@ -51,7 +51,7 @@ But it is **not ready for large-scale operations**:
 > About 10 minutes to get started. Use a test machine or spare VPS only. Do not overwrite a machine already running xray-ui; if you need both, use a separate directory and ports.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/qist/corefusion/main/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/qist/tervion/main/scripts/install.sh -o install.sh
 sudo bash install.sh
 ```
 
@@ -61,7 +61,7 @@ Common options:
 
 ```bash
 sudo bash install.sh --lang en                    # installer output language: zh|en|fa|ru
-sudo bash install.sh --version v0.13.0-beta.96    # pin a version
+sudo bash install.sh --version v1.1.0    # pin a version
 sudo bash install.sh --mirror https://ghproxy.net # download accelerator
 ```
 
@@ -78,16 +78,16 @@ Suggested path:
 
 During the beta, **Pull Requests are not accepted**. The code changes quickly, and reviewing/merging external PRs costs more than it saves. Thanks for understanding.
 
-- Bugs / errors: open an issue at <https://github.com/qist/corefusion/issues> using the bug report template
+- Bugs / errors: open an issue at <https://github.com/qist/tervion/issues> using the bug report template
 - Feature requests / UX feedback: also an issue, prefix the title with `[Feature]`
 - If it helps triage, mention "from xray-ui testing"
 
 Please include:
 
-- Version: run `corefusion --version` on the panel
+- Version: run `/opt/tervion/tervion --version` on the panel
 - OS and architecture (e.g. Debian 12 / amd64, container or not)
 - Reproduction steps (as short as possible)
-- Relevant logs: panel `journalctl -u corefusion -n 200 --no-pager`; node `journalctl -u corefusion-agent -n 200 --no-pager`
+- Relevant logs: panel `journalctl -u tervion -n 200 --no-pager`; node `journalctl -u tervion-agent -n 200 --no-pager`
 
 ## 6. Languages and translations
 
@@ -120,8 +120,8 @@ The project is early, and "someone else can follow this and get it working" mate
 
 - Written tutorials, step-by-step guides, videos, blog posts and channel content are all welcome
 - It does not need to be complete; one real scenario (install, Reality, Hysteria2, subscriptions, portal, certificates, ...) is already useful
-- When done, open an issue in the CoreFusion repository with the link so it can be listed in the docs or README
-- Please state the version you used (`corefusion --version`) so readers are not misled by later changes
+- When done, open an issue in the Tervion repository with the link so it can be listed in the docs or README
+- Please state the version you used (`/opt/tervion/tervion --version`) so readers are not misled by later changes
 - Never include real subscription URLs, tokens, private keys or server passwords in a tutorial
 
 ## 8. Known limitations

@@ -1,29 +1,29 @@
-# CoreFusion 公开测试邀请
+# Tervion 公开测试邀请
 
-> xray-ui 不再维护，并会改为只读仓库。后续主力项目是 CoreFusion，欢迎在测试环境试用、反馈问题，也欢迎写教程、录视频。
+> xray-ui 不再维护，并会改为只读仓库。后续主力项目是 Tervion，欢迎在测试环境试用、反馈问题，也欢迎写教程、录视频。
 
-其他语言：[English](CoreFusion-Trial.en.md) · [Русский](CoreFusion-Trial.ru.md) · [فارسی](CoreFusion-Trial.fa.md)
+其他语言：[English](Tervion-Trial.en.md) · [Русский](Tervion-Trial.ru.md) · [فارسی](Tervion-Trial.fa.md)
 
 ## 1. xray-ui 的后续安排
 
 - 本项目（xray-ui）**停止维护**，并将在近期改为**只读仓库**。
 - 已有部署可以继续使用，但不再有新功能、兼容性修复与安全更新。
-- 仓库转为只读后，issue 也会关闭；还有需要讨论的内容，请到 CoreFusion 仓库。
+- 仓库转为只读后，issue 也会关闭；还有需要讨论的内容，请到 Tervion 仓库。
 
-CoreFusion：<https://github.com/qist/corefusion>
+Tervion：<https://github.com/qist/tervion>
 
-## 2. CoreFusion 是什么
+## 2. Tervion 是什么
 
 它和 xray-ui 不是同一条产品线，也不是「升级版」：
 
-| | xray-ui（本项目） | CoreFusion |
+| | xray-ui（本项目） | Tervion |
 |---|---|---|
 | 定位 | 单机面板，管理本机 Xray | Panel + Agent 的多节点运营面板 |
 | 适合 | 一台 VPS、自用、轻量 | 多台节点、需要对外提供订阅 |
 | 内核 | Xray-core | Xray-core + sing-box |
 | 运营能力 | — | 套餐/订单/门户、证书自动签发、流量配额与限速、WAF、审计日志、多语言 |
 
-如果只是一台机器自用，继续用现有面板即可；有多台节点或需要「卖订阅」，再拿测试机试 CoreFusion。
+如果只是一台机器自用，继续用现有面板即可；有多台节点或需要「卖订阅」，再拿测试机试 Tervion。
 
 ## 3. 现在处于什么阶段
 
@@ -51,7 +51,7 @@ CoreFusion：<https://github.com/qist/corefusion>
 > 建议 10 分钟内跑通。只在测试机 / 备用 VPS 上试，不要覆盖正在跑 xray-ui 的机器；需要并存请用独立目录与端口。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/qist/corefusion/main/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/qist/tervion/main/scripts/install.sh -o install.sh
 sudo bash install.sh
 ```
 
@@ -61,7 +61,7 @@ sudo bash install.sh
 
 ```bash
 sudo bash install.sh --lang en                    # 安装脚本输出语言：zh|en|fa|ru
-sudo bash install.sh --version v0.13.0-beta.96    # 指定版本
+sudo bash install.sh --version v1.1.0    # 指定版本
 sudo bash install.sh --mirror https://ghproxy.net # 下载加速
 ```
 
@@ -78,16 +78,16 @@ sudo bash install.sh --mirror https://ghproxy.net # 下载加速
 
 测试阶段**不接收 Pull Request**。当前代码改动很快，外部 PR 的合并与回归成本高于收益，请理解。
 
-- Bug / 报错：到 <https://github.com/qist/corefusion/issues> 新建 issue，使用仓库自带的问题报告模板
+- Bug / 报错：到 <https://github.com/qist/tervion/issues> 新建 issue，使用仓库自带的问题报告模板
 - 功能建议 / 体验问题：同样开 issue，标题加 `[建议]` 前缀
 - 方便归类的话，注明「来自 xray-ui 测试」
 
 提 issue 时请附上：
 
-- 版本号：面板执行 `corefusion --version`
+- 版本号：面板执行 `/opt/tervion/tervion --version`
 - 系统与架构（例如 Debian 12 / amd64，是否容器）
 - 复现步骤（越短越好）
-- 相关日志：面板 `journalctl -u corefusion -n 200 --no-pager`；节点 `journalctl -u corefusion-agent -n 200 --no-pager`
+- 相关日志：面板 `journalctl -u tervion -n 200 --no-pager`；节点 `journalctl -u tervion-agent -n 200 --no-pager`
 
 ## 6. 多语言支持与翻译
 
@@ -120,8 +120,8 @@ sudo bash install.sh --mirror https://ghproxy.net # 下载加速
 
 - 文字教程、图文步骤、视频、博客、频道内容都欢迎
 - 不必写得很完整，能跑通一个真实场景（安装、Reality、Hysteria2、订阅、门户、证书……）就有价值
-- 完成后可以到 CoreFusion 仓库开 issue 附上链接，方便收录到文档或 README
-- 请标注所用版本号（`corefusion --version`），避免后续版本变化让教程失效
+- 完成后可以到 Tervion 仓库开 issue 附上链接，方便收录到文档或 README
+- 请标注所用版本号（`/opt/tervion/tervion --version`），避免后续版本变化让教程失效
 - 教程里请勿贴真实的订阅链接、Token、证书私钥或服务器密码
 
 ## 8. 已知限制
